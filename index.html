@@ -264,6 +264,127 @@ input:focus {
     margin-top: 40px;
 }
 
+/* ===== BOOKING FORM ===== */
+
+.booking-container {
+    max-width: 850px;
+    margin: 40px auto;
+}
+
+.booking-header {
+    margin-bottom: 25px;
+}
+
+.booking-header h1 {
+    color: #60483b;
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.booking-header p {
+    color: #9b8476;
+    line-height: 1.7;
+}
+
+.booking-card {
+    background: #fffdf9;
+    padding: 35px;
+    border-radius: 22px;
+    border: 1px solid #eaded3;
+    box-shadow: 0 10px 30px rgba(90, 65, 48, 0.06);
+}
+
+.form-group {
+    margin-bottom: 22px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-weight: bold;
+    color: #60483b;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #e6d9ce;
+    border-radius: 12px;
+    background: #fff;
+    color: #55453d;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    outline: none;
+    transition: 0.2s;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: #bb8872;
+    box-shadow: 0 0 0 3px #f3e5dc;
+}
+
+.booking-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+.booking-actions button {
+    flex: 1;
+    padding: 14px;
+    border: none;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.booking-cancel {
+    background: #f0dfd3;
+    color: #745448;
+}
+
+.booking-cancel:hover {
+    background: #e7c9b8;
+}
+
+.booking-submit {
+    background: #b98169;
+    color: white;
+}
+
+.booking-submit:hover {
+    background: #9e6b54;
+    transform: translateY(-1px);
+}
+
+@media (max-width: 750px) {
+    .booking-container {
+        margin: 20px auto;
+    }
+
+    .booking-card {
+        padding: 22px;
+    }
+
+    .booking-header h1 {
+        font-size: 24px;
+    }
+
+    .booking-actions {
+        flex-direction: column;
+    }
+}
+
 /* ===== RESPONSIVE ===== */
 
 @media (max-width: 750px) {
@@ -415,11 +536,10 @@ input:focus {
                 </p>
             </div>
 
-            <div class="menu-card">
-                <div class="menu-icon">✎</div>
-                <h3>Pengajuan Peminjaman</h3>
-                <p>
-                    Ajukan peminjaman ruang untuk
+            <div class="menu-card" onclick="openBooking()" style="cursor: pointer;">
+                 <div class="menu-icon">✎</div>
+                 <h3>Pengajuan Peminjaman</h3>
+                 <p> Ajukan peminjaman ruang untuk
                     kegiatan akademik maupun organisasi.
                 </p>
             </div>
@@ -450,6 +570,93 @@ input:focus {
 
     </div>
 
+</section>
+
+<!-- ===== FORM BOOKING ===== -->
+<section id="bookingPage" style="display: none;">
+    <div class="booking-container">
+
+        <div class="booking-header">
+            <h1>Pengajuan Peminjaman Ruangan</h1>
+            <p>Lengkapi formulir berikut untuk mengajukan peminjaman ruangan.</p>
+        </div>
+
+        <div class="booking-card">
+
+            <form id="bookingForm" onsubmit="submitBooking(event)">
+
+                <div class="form-group">
+                    <label for="bookingName">Nama Peminjam</label>
+                    <input
+                        type="text"
+                        id="bookingName"
+                        placeholder="Masukkan nama peminjam"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingRoom">Nama Ruangan</label>
+                    <select id="bookingRoom" required>
+                        <option value="">Pilih ruangan</option>
+                        <option value="Ruang A">Ruang A</option>
+                        <option value="Ruang B">Ruang B</option>
+                        <option value="Ruang C">Ruang C</option>
+                        <option value="Ruang D">Ruang D</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingDate">Tanggal Peminjaman</label>
+                    <input
+                        type="date"
+                        id="bookingDate"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingTime">Waktu Peminjaman</label>
+                    <select id="bookingTime" required>
+                        <option value="">Pilih waktu</option>
+                        <option value="08:00 - 10:00">08:00 - 10:00</option>
+                        <option value="10:00 - 12:00">10:00 - 12:00</option>
+                        <option value="13:00 - 15:00">13:00 - 15:00</option>
+                        <option value="15:00 - 17:00">15:00 - 17:00</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bookingPurpose">Keperluan Peminjaman</label>
+                    <textarea
+                        id="bookingPurpose"
+                        placeholder="Jelaskan keperluan peminjaman ruangan"
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+
+                <div class="booking-actions">
+                    <button
+                        type="button"
+                        class="booking-cancel"
+                        onclick="backToDashboard()"
+                    >
+                        Kembali
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="booking-submit"
+                    >
+                        Ajukan Peminjaman
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
 </section>
 
 <!-- ===== JAVASCRIPT ===== -->
@@ -495,6 +702,64 @@ function login(event) {
 
     }
 
+}
+
+function openBooking() {
+    document.getElementById("dashboardPage").style.display = "none";
+    document.getElementById("bookingPage").style.display = "block";
+
+    // Membatasi tanggal agar tidak memilih tanggal lampau
+    const dateInput = document.getElementById("bookingDate");
+    const today = new Date();
+
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+
+    dateInput.min = `${year}-${month}-${day}`;
+}
+
+function backToDashboard() {
+    document.getElementById("bookingPage").style.display = "none";
+    document.getElementById("dashboardPage").style.display = "block";
+}
+
+function submitBooking(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("bookingName").value.trim();
+    const room = document.getElementById("bookingRoom").value;
+    const date = document.getElementById("bookingDate").value;
+    const time = document.getElementById("bookingTime").value;
+    const purpose = document.getElementById("bookingPurpose").value.trim();
+
+    if (!name || !room || !date || !time || !purpose) {
+        alert("Mohon lengkapi semua data peminjaman!");
+        return;
+    }
+
+    const today = new Date();
+    const year = today.getFullYear();
+    const month = String(today.getMonth() + 1).padStart(2, "0");
+    const day = String(today.getDate()).padStart(2, "0");
+    const todayString = `${year}-${month}-${day}`;
+
+    if (date < todayString) {
+        alert("Tanggal peminjaman tidak boleh sebelum hari ini!");
+        return;
+    }
+
+    alert(
+        "Pengajuan peminjaman berhasil!\n\n" +
+        "Nama: " + name +
+        "\nRuangan: " + room +
+        "\nTanggal: " + date +
+        "\nWaktu: " + time +
+        "\nKeperluan: " + purpose
+    );
+
+    document.getElementById("bookingForm").reset();
+    backToDashboard();
 }
 
 function logout() {
